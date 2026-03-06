@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>March 6: Our Infinity ♾️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { 
+            --gradient: linear-gradient(-45deg, #1e3a8a, #9333ea, #db2777, #2563eb);
+            --glass: rgba(255, 255, 255, 0.15);
+            --primary-pink: #ff85a2;
+        }
+        
+        body { 
+            margin: 0; color: white; font-family: 'Poppins', sans-serif; 
+            overflow-x: hidden; background: var(--gradient);
+            background-size: 400% 400%; animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-heart {
+            position: fixed; bottom: -10vh; font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.6); pointer-events: none;
+            animation: floatUp 6s linear infinite; z-index: -1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .section { 
+            min-height: 100vh; display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; padding: 20px; text-align: center;
+        }
+
+        .glass-box { 
+            background: var(--glass); backdrop-filter: blur(15px); 
+            padding: 40px; border-radius: 25px; border: 2px solid rgba(255, 192, 203, 0.3);
+            box-shadow: 0 0 25px rgba(219, 39, 119, 0.4); max-width: 700px; width: 90%;
+        }
+
+        .hidden { display: none !important; }
+        
+        .btn, #yesBtn, #noBtn { 
+            background: white; color: #7e22ce; border: none; 
+            padding: 12px 30px; border-radius: 50px; font-weight: bold;
+            cursor: pointer; transition: 0.3s; margin: 10px; font-size: 1rem;
+        }
+        .btn:hover, #yesBtn:hover { transform: scale(1.1); box-shadow: 0 0 20px white; }
+
+        input {
+            padding: 12px; border-radius: 10px; border: none; margin: 10px 0;
+            width: 80%; background: rgba(255,255,255,0.2); color: white; outline: none;
+            text-align: center; font-weight: bold;
+        }
+
+        #timer { font-size: 1.4rem; font-weight: bold; color: #fdf2f8; margin: 20px 0; }
+
+        .letter-content {
+            background: rgba(255, 255, 255, 0.1); padding: 20px; 
+            border-radius: 15px; max-height: 250px; overflow-y: auto;
+            text-align: left; line-height: 1.6; border-left: 4px solid var(--primary-pink);
+        }
+
+        .tip-box {
+            font-style: italic; background: rgba(255, 255, 255, 0.1);
+            margin: 10px 0; padding: 15px; border-radius: 15px; font-size: 0.9rem;
+        }
+
+        #noBtn { position: absolute; transition: all 0.2s ease; background: rgba(255,255,255,0.2); color: white; }
+    </style>
+</head>
+<body>
+
+    <section id="p1" class="section">
+        <div class="glass-box">
+            <h1 style="font-family: 'Dancing Script'; font-size: 3.5rem;">March 6, 2023 ❤️</h1>
+            <p>The day my favorite person entered my life...</p>
+            <div id="timer">Calculating our seconds...</div>
+            <button class="btn" onclick="showPage(1, 2)">Open Our Book! ➔</button>
+        </div>
+    </section>
+
+    <section id="p2" class="section hidden">
+        <div class="glass-box">
+            <h2 style="font-family: 'Dancing Script'; font-size: 2.5rem;">Love Algorithm ❤️</h2>
+            <input type="text" id="name1" placeholder="Enter Your Name">
+            <div style="font-size: 1.5rem; margin: 5px;">➕</div>
+            <input type="text" id="name2" placeholder="Enter His Name">
+            <br>
+            <button class="btn" onclick="runAlgorithm()">Compute Compatibility</button>
+
+            <div id="score-result" class="hidden" style="font-size: 1.3rem; font-weight: bold; color: #60a5fa; margin: 15px 0;">
+                Compatibility: ♾️% (Infinite Love)
+            </div>
+
+            <div id="tips-section" class="hidden">
+                <hr style="opacity: 0.3;">
+                <p style="font-weight: bold; margin-top: 10px;">Romantic Tips for Us: ✨</p>
+                <div class="tip-box">"Evlo sanda vanthalum athu seri agama thooga koodathu."</div>
+                <div class="tip-box">"Evlo kovama irunthalum love you and mutha kudukama iruka koodathu."</div>
+                <div class="tip-box">"Future la enna nalum hug pannitu tha thoonganum."</div>
+                <button class="btn" onclick="showPage(2, 'letter')">Read My Heart 💌</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="p_letter" class="section hidden">
+        <div class="glass-box">
+            <h2 style="font-family: 'Dancing Script'; font-size: 2.5rem;">My Letter to You 💌</h2>
+            <div class="letter-content">
+                <p>Dearest Ammu (Kavin),</p>
+                <p>Thangom intha 3 years eppti pochune thrla. Ana intha 3 years la evlo nadanthuruchu nammakulla.Namma avloka sanda podala nalu konjam konjam misunderstanding irunthuchu.</p>
+                <p>Irunthalum namma love la strong ah irunthom. Inemel um irupom.Naan yazhini ku rombe periya thanks sollanum. Ava mattum polana ennaku en thangom kedachuruka mattan.</p>
+                <p>Namma first kiss and first hug and romba fav kitty ethayume maraka mutiyathu.still nammakulla antha tele conversation la namma love ah innum strong pannuthu.Love you di thangom.</p>
+                <p>Nammakulla iruka intha love eppavum change akama irukanum nammakuna kutty pappas vanthalum.naan romba lucky da unna mathiri oru gem en life la kedachathuku.because ella pasangalum restrict pottu love panranka but nee ennaya naan eppti irukano apptiye love panra thanks for everythink. I promise to be your "Pappa" forever.</p>
+                <p>I love you more than anything in this world!</p>
+                <p>Ummmmmmmmmmmmmmmmmmmmah..!</p>
+                <p style="text-align: right; font-family: 'Dancing Script'; font-size: 1.5rem;">- Your Pappa ❤️</p>
+            </div>
+            <button class="btn" onclick="showPage('letter', 4)" style="margin-top:20px;">Finally... ➔</button>
+        </div>
+    </section>
+
+    <section id="p4" class="section hidden">
+        <div class="glass-box" style="position: relative; min-height: 400px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+            <h1 style="font-size: 3.5rem; color: var(--primary-pink); font-family: 'Dancing Script'; line-height: 1.2;">Will you walk through life with me forever?</h1>
+            <div style="margin-top: 50px; display: flex; justify-content: center; gap: 20px; width: 100%; position: relative;">
+                <button onclick="celebrate()" id="yesBtn">YES!</button>
+                <button onmouseover="moveNo(this)" id="noBtn">No</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 1. FLOATING SYMBOLS
+        function createFloatingSymbols() {
+            const symbols = ['💖', '💙', '✨', '💍', '🏏', '🥎'];
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createFloatingSymbols, 400);
+
+        // 2. TIMER (March 6, 2023)
+        function updateTimer() {
+            const startDate = new Date("March 6, 2023 00:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = now - startDate;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById("timer").innerHTML = `${days}d ${hours}h ${mins}m ${secs}s`;
+        }
+        setInterval(updateTimer, 1000);
+
+        // 3. NAVIGATION
+        function showPage(old, next) {
+            const oldId = (old === 'letter') ? 'p_letter' : 'p' + old;
+            const nextId = (next === 'letter') ? 'p_letter' : 'p' + next;
+            document.getElementById(oldId).classList.add('hidden');
+            document.getElementById(nextId).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        // 4. LOVE ALGORITHM
+        function runAlgorithm() {
+            const n1 = document.getElementById('name1').value;
+            const n2 = document.getElementById('name2').value;
+            if(n1 && n2) {
+                document.getElementById('score-result').classList.remove('hidden');
+                document.getElementById('tips-section').classList.remove('hidden');
+                confetti({ particleCount: 150, spread: 70 });
+            } else {
+                alert("Please enter names!");
+            }
+        }
+
+        // 5. RUNAWAY NO BUTTON logic
+        function moveNo(btn) {
+            const box = btn.parentElement.parentElement;
+            const boxRect = box.getBoundingClientRect();
+            
+            // Generate random position within the glass-box
+            const maxX = boxRect.width - btn.offsetWidth - 20;
+            const maxY = boxRect.height - btn.offsetHeight - 20;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        function celebrate() {
+            confetti({ particleCount: 600, spread: 160, origin: { y: 0.6 } });
+            alert("I promise to hold your hand forever Ammu! I Love You! 💍❤️ And Happiest Anniversary di Thangom..!");
+        }
+    </script>
+</body>
+</html>
